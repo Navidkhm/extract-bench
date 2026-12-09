@@ -1,0 +1,22 @@
+# private, never public
+private/
+.env*
+!.env.example
+
+# agent files (local only)
+AGENTS.md
+CLAUDE.md
+PROGRESS.md
+MISTAKES.md
+.claude/
+
+# node / next
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# os
+.DS_Store
