@@ -33,14 +33,15 @@ flowchart LR
 ## Tech stack
 Next.js (App Router) · React · TypeScript · Vercel AI SDK · Postgres (Neon) · Drizzle ORM · Vitest · Vercel
 
-## How to run *(coming soon)*
+## How to run
+Needs Node 22+ and pnpm.
 ```bash
-git clone https://github.com/<you>/extract-bench && cd extract-bench
+git clone https://github.com/Navidkhm/extract-bench && cd extract-bench
 pnpm install
-cp .env.example .env.local   # add DATABASE_URL and a free GEMINI key
-pnpm db:migrate && pnpm db:seed
-pnpm dev
+pnpm dev   # http://localhost:3000
+pnpm test  # unit tests
 ```
+No API keys or database are needed yet. Those steps will be added with the features that use them.
 
 ## Roadmap
 - [x] Dec 2026: repo, README, design decisions

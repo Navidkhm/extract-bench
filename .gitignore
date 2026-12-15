@@ -8,6 +8,8 @@ AGENTS.md
 CLAUDE.md
 PROGRESS.md
 MISTAKES.md
+LEARNING.md
+LEARNING_STYLE.md
 .claude/
 
 # node / next
@@ -17,6 +19,10 @@ out/
 .vercel/
 *.tsbuildinfo
 next-env.d.ts
+coverage/
+npm-debug.log*
+.pnpm-debug.log*
+*.pem
 
 # os
 .DS_Store
