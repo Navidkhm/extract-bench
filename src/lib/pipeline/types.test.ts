@@ -35,7 +35,7 @@ describe("FieldSpec", () => {
     expect(passes({ ...valid, type: "money" })).toBe(false);
   });
 
-  it.each(["", "my salary", "a".repeat(41)])("rejects the name '%s'", (name) => {
+  it.each(["", "   ", " salary ", "my salary", "a".repeat(41)])("rejects the name '%s'", (name) => {
     expect(passes({ ...valid, name })).toBe(false);
   });
 
@@ -63,6 +63,14 @@ describe("ExtractionRequest", () => {
   it("rejects empty or too long text", () => {
     expect(passes({ ...valid, text: "" })).toBe(false);
     expect(passes({ ...valid, text: "a".repeat(10_001) })).toBe(false);
+  });
+
+  it("rejects text of only spaces", () => {
+    expect(passes({ ...valid, text: " ".repeat(12) })).toBe(false);
+  });
+
+  it("counts length after trimming spaces", () => {
+    expect(passes({ ...valid, text: `   ${"a".repeat(9)}   ` })).toBe(false);
   });
 
   it("rejects no fields or more than 15", () => {

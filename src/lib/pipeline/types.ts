@@ -11,7 +11,7 @@ export const FieldSpec = z.object({
 export type FieldSpec = z.infer<typeof FieldSpec>;
 
 export const ExtractionRequest = z.object({
-  text: z.string().min(10).max(10000),
+  text: z.string().trim().min(10).max(10000),
   fields: z
     .array(FieldSpec)
     .min(1)
